@@ -1,0 +1,293 @@
+{
+  "name": "codenovel",
+  "displayName": "CodeNovel",
+  "description": "Blend local novels naturally into real code structures inside the native VS Code editor.",
+  "version": "1.0.0",
+  "publisher": "codenovel",
+  "author": "Hansleo214",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:codenovel.bookshelf",
+    "onCommand:codenovel.importNovel",
+    "onCommand:codenovel.openLastRead",
+    "onCommand:codenovel.bossKey",
+    "onFileSystem:codenovel"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc -p ./",
+    "typecheck": "tsc --noEmit",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "codenovel-python",
+        "aliases": [
+          "Python (CodeNovel)",
+          "codenovel-python"
+        ],
+        "configuration": "./language-configurations/python-config.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "codenovel-python",
+        "scopeName": "source.codenovel.python",
+        "path": "./syntaxes/codenovel-python.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.python": "python"
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[codenovel-python]": {
+        "editor.wordWrap": "bounded",
+        "editor.wordWrapColumn": 72,
+        "editor.wrappingIndent": "same"
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codenovel",
+          "title": "CodeNovel",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "views": {
+      "codenovel": [
+        {
+          "id": "codenovel.bookshelf",
+          "name": "Bookshelf"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codenovel.importNovel",
+        "title": "CodeNovel: Import Novel (TXT / Markdown)",
+        "icon": "$(add)"
+      },
+      {
+        "command": "codenovel.openLastRead",
+        "title": "CodeNovel: Continue Reading"
+      },
+      {
+        "command": "codenovel.openChapter",
+        "title": "CodeNovel: Open Chapter"
+      },
+      {
+        "command": "codenovel.nextChapter",
+        "title": "CodeNovel: Next Chapter"
+      },
+      {
+        "command": "codenovel.previousChapter",
+        "title": "CodeNovel: Previous Chapter"
+      },
+      {
+        "command": "codenovel.jumpToChapter",
+        "title": "CodeNovel: Jump to Chapter"
+      },
+      {
+        "command": "codenovel.switchPreset",
+        "title": "CodeNovel: Switch Layout Preset"
+      },
+      {
+        "command": "codenovel.regenerateChapter",
+        "title": "CodeNovel: Regenerate Current Chapter"
+      },
+      {
+        "command": "codenovel.applyTypography",
+        "title": "CodeNovel: Apply Independent Typography"
+      },
+      {
+        "command": "codenovel.clearTypography",
+        "title": "CodeNovel: Clear Independent Typography"
+      },
+      {
+        "command": "codenovel.deleteNovel",
+        "title": "CodeNovel: Delete Novel",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "codenovel.reimportNovel",
+        "title": "CodeNovel: Reimport Novel",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codenovel.bossKey",
+        "title": "CodeNovel: Boss Key (Hide & Switch to Real Code)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "codenovel.importNovel",
+          "when": "view == codenovel.bookshelf",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codenovel.reimportNovel",
+          "when": "view == codenovel.bookshelf && viewItem == codenovel.novel",
+          "group": "inline@1"
+        },
+        {
+          "command": "codenovel.deleteNovel",
+          "when": "view == codenovel.bookshelf && viewItem == codenovel.novel",
+          "group": "inline@2"
+        },
+        {
+          "command": "codenovel.reimportNovel",
+          "when": "view == codenovel.bookshelf && viewItem == codenovel.novel",
+          "group": "1_manage@1"
+        },
+        {
+          "command": "codenovel.deleteNovel",
+          "when": "view == codenovel.bookshelf && viewItem == codenovel.novel",
+          "group": "1_manage@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "codenovel.nextChapter",
+        "key": "ctrl+right",
+        "when": "editorLangId == codenovel-python && editorTextFocus"
+      },
+      {
+        "command": "codenovel.previousChapter",
+        "key": "ctrl+left",
+        "when": "editorLangId == codenovel-python && editorTextFocus"
+      },
+      {
+        "command": "codenovel.bossKey",
+        "key": "escape",
+        "when": "editorLangId == codenovel-python && editorTextFocus && !findWidgetVisible && !suggestWidgetVisible"
+      },
+      {
+        "command": "codenovel.openLastRead",
+        "key": "escape escape",
+        "when": "codenovel.bossKeyHidden && editorLangId != codenovel-python && !findWidgetVisible && !suggestWidgetVisible && !inQuickOpen"
+      }
+    ],
+    "configuration": {
+      "title": "CodeNovel",
+      "properties": {
+        "codenovel.autoOpenLastRead": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open the last read novel position when VS Code starts."
+        },
+        "codenovel.language": {
+          "type": "string",
+          "enum": [
+            "python"
+          ],
+          "default": "python",
+          "description": "Target programming language used to blend novel text."
+        },
+        "codenovel.layoutPreset": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "standard",
+            "comfort"
+          ],
+          "default": "standard",
+          "description": "Layout preset controlling target line width and code density."
+        },
+        "codenovel.codeRatio": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 0.9,
+          "default": 0.65,
+          "description": "Target ratio of code lines to total non-blank content lines (0.20 - 0.90)."
+        },
+        "codenovel.minCharsPerLine": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 40,
+          "default": 14,
+          "description": "Minimum target CJK characters per novel comment line."
+        },
+        "codenovel.maxCharsPerLine": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 50,
+          "default": 20,
+          "description": "Maximum target CJK characters per novel comment line."
+        },
+        "codenovel.typography.fontFamily": {
+          "type": "string",
+          "default": "",
+          "description": "Independent font family for CodeNovel documents. Empty inherits VS Code global setting."
+        },
+        "codenovel.typography.fontSize": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 48,
+          "default": 0,
+          "description": "Independent font size for CodeNovel documents. 0 inherits VS Code global setting."
+        },
+        "codenovel.typography.fontWeight": {
+          "type": "string",
+          "default": "",
+          "description": "Independent font weight for CodeNovel documents. Empty inherits VS Code global setting."
+        },
+        "codenovel.typography.lineHeight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 0,
+          "description": "Independent line height for CodeNovel documents. 0 inherits VS Code global setting."
+        },
+        "codenovel.typography.letterSpacing": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 20,
+          "default": 0,
+          "description": "Independent letter spacing for CodeNovel documents."
+        },
+        "codenovel.typography.wordWrap": {
+          "type": "string",
+          "enum": [
+            "bounded",
+            "on",
+            "off"
+          ],
+          "default": "bounded",
+          "description": "Word wrap mode for CodeNovel documents."
+        },
+        "codenovel.typography.maxTextWidth": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 160,
+          "default": 72,
+          "description": "Maximum total visual column width (including indentation) before wrapping."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "iconv-lite": "^0.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

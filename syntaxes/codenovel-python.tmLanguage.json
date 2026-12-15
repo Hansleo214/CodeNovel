@@ -1,0 +1,9 @@
+{
+  "scopeName": "source.codenovel.python",
+  "name": "Python (CodeNovel)",
+  "patterns": [
+    {
+      "include": "source.python"
+    }
+  ]
+}

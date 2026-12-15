@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output & VSIX packages
+dist/
+*.vsix
+
+# Test coverage & VS Code test cache
+coverage/
+.vscode-test/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
