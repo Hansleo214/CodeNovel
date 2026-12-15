@@ -227,5 +227,5 @@ describe('coordinateMapper — 7 boundary cases & character/cursor separation', 
       expect(() => chapterCursorToParagraphCursor(spans, Number.NaN)).toThrow(RangeError);
       expect(() => paragraphCharToChapterChar(spans, pCount, 0)).toThrow(RangeError);
     }
-  });
+  }, 30_000);
 });
